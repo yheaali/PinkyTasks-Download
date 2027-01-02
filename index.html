@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="./">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PinkyTasks</title>
+  <meta name="description" content="مهامكِ اليومية بلمسة وردية">
+  <meta name="theme-color" content="#FFF5F7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PinkyTasks">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    @font-face { font-family: Baloo; font-weight: 500; src: url(assets/assets/fonts/BalooBhaijaan2-Medium.ttf); font-display: swap; }
+    @font-face { font-family: Baloo; font-weight: 700; src: url(assets/assets/fonts/BalooBhaijaan2-Bold.ttf); font-display: swap; }
+    html, body { margin: 0; min-height: 100%; background: #FFF5F7; }
+    [hidden] { display: none !important; }
+
+    #splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; }
+    #splash img { width: 96px; border-radius: 22px; animation: beat 1.2s ease-in-out infinite; }
+    @keyframes beat { 50% { transform: scale(1.07); } }
+    @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+
+    #guide { font: 500 17px/1.6 Baloo, system-ui, sans-serif; color: #2B1A20; max-width: 440px; margin: auto;
+      padding: calc(28px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+    #guide header { text-align: center; margin-bottom: 24px; }
+    #guide header img { width: 88px; border-radius: 20px; }
+    #guide h1 { color: #D81B60; font-size: 28px; line-height: 1.3; margin: 12px 0 4px; }
+    #guide p { margin: 0; color: #80606B; }
+    #guide ol { list-style: none; margin: 0; padding: 6px 18px; background: #fff; border-radius: 20px; box-shadow: 0 4px 20px rgba(216,27,96,.06); }
+    #guide li { display: flex; gap: 14px; align-items: center; padding: 14px 0; }
+    #guide li + li { border-top: 1px solid #FCE6EB; }
+    #guide li div { flex: 1; }
+    #guide li small { display: block; color: #80606B; font-size: 15px; line-height: 1.5; }
+    #guide li svg { flex: none; width: 30px; height: 30px; fill: none; stroke: #D81B60; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #guide b { font-weight: 700; }
+    bdi { white-space: nowrap; }
+    .note { background: #FFE3E9; border-radius: 20px; padding: 16px 18px; margin-bottom: 16px; }
+    .note p { color: #2B1A20 !important; }
+    .note button, .note a { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 12px; border: 0; border-radius: 14px;
+      background: #D81B60; color: #fff; font: 700 17px/1.5 Baloo, system-ui, sans-serif; text-align: center; text-decoration: none; }
+    .after { margin-top: 16px !important; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="splash" hidden><img src="icons/Icon-192.png" alt="PinkyTasks"></div>
+
+  <!-- تظهر فقط لمن تفتح الرابط من المتصفح: التطبيق نفسه يعمل بعد إضافته للشاشة الرئيسية -->
+  <main id="guide" hidden>
+    <header>
+      <img src="icons/Icon-192.png" alt="">
+      <h1>نزّلي PinkyTasks على الآيفون</h1>
+      <p>أربع خطوات، وما بتحتاجي App Store</p>
+    </header>
+
+    <div class="note" id="browser" hidden>
+      <p>افتحي هذا الرابط من متصفح <b>Safari</b> حتى تقدري تنزّلي التطبيق.</p>
+      <button id="copy">نسخ الرابط</button>
+    </div>
+    <div class="note" id="notIphone" hidden>
+      <p>هذه النسخة للآيفون. افتحي الرابط من جوالكِ الآيفون.</p>
+      <a id="apk" href="https://github.com/yheaali/PinkyTasks-Download/releases/latest/download/app-release.apk" hidden>تنزيل نسخة الأندرويد</a>
+    </div>
+
+    <ol>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M8 10H6v11h12V10h-2"/></svg>
+        <div>اضغطي زر <b>المشاركة</b> في Safari
+          <small>إذا ما كان ظاهراً، اضغطي النقاط الثلاث <b>•••</b> ثم «مشاركة»</small></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        <div>انزلي واختاري <b>«إضافة إلى الشاشة الرئيسية»</b>
+          <small lang="ar">بالإنجليزي: <bdi>Add to Home Screen</bdi></small></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <div>اضغطي <b>«إضافة»</b>
+          <small>إذا ظهر خيار «فتح كتطبيق ويب» <bdi>(Open as Web App)</bdi> خلّيه شغّال</small></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20Z"/></svg>
+        <div>افتحي التطبيق من <b>أيقونته الوردية</b>
+          <small>رح يظهر رمز جوالكِ، أرسليه للبائع لتوصلكِ كلمة التفعيل</small></div>
+      </li>
+    </ol>
+    <p class="after">التفعيل مرة واحدة فقط 💕</p>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+    async function startApp() {
+      $('splash').hidden = false;
+      addEventListener('flutter-first-frame', () => $('splash').remove());
+      // نطلب من الجوال ألا يحذف بيانات التطبيق
+      try { navigator.storage?.persist?.().catch(() => {}); } catch {}
+      // ننتظر الحفظ للعمل بدون إنترنت، لكن لا نؤخر الفتح أكثر من ٤ ثوانٍ
+      if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+        const controlled = new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+        await Promise.race([controlled, new Promise((r) => setTimeout(r, 4000))]);
+      } else {
+        navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+      }
+      const s = document.createElement('script');
+      s.src = 'flutter_bootstrap.js';
+      document.body.append(s);
+    }
+
+    if (standalone) {
+      startApp();
+    } else {
+      $('guide').hidden = false;
+      if (!ios) {
+        $('notIphone').hidden = false;
+        $('apk').hidden = !/Android/.test(ua);
+      } else if (!/Safari\//.test(ua) || /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Telegram/.test(ua)) {
+        $('browser').hidden = false;
+      }
+      $('copy').onclick = async () => {
+        try { await navigator.clipboard.writeText(location.href); $('copy').textContent = 'تم النسخ ✓'; }
+        catch { $('copy').textContent = location.href; }
+      };
+    }
+  </script>
+</body>
+</html>
